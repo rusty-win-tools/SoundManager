@@ -45,6 +45,16 @@ Sound Manager runs offline. It uses documented Windows Core Audio playback inter
 
 Windows Audio and a connected playback device are required. The selected device stays pinned if the Windows default changes or the device disconnects. Choose another output or reconnect it. If an app is missing, start playback on that output, wait a few seconds for automatic refresh or press **F5**. An active stream can be silent. Some drivers expose no meter or report peaks before mute; exclusive-mode audio can bypass shared session controls. Drivers may round volume to supported steps.
 
+## Worksets and offline guide
+
+Open **Worksets** from the sidebar or press **Ctrl+Alt+J**. Search page names,
+saved worksets and the built-in guide. Press Enter to open the first matching page.
+Choose **Build**, add pages in the order you use them, rearrange the steps and
+save a named workset. Reopen it under **Saved** and choose a step to go there.
+Press **Ctrl+Alt+J** again to pick up at the next step. A step changes the view;
+it never automatically runs a command. Up to 24 worksets are stored locally in
+`worksets.txt` alongside appearance settings.
+
 ## Build from source
 
 Use current stable Rust with the MSVC toolchain, Visual Studio C++ Build Tools and a Windows SDK (including `rc.exe`). For a cross-build, install the matching Rust target and MSVC libraries. From PowerShell at the repository root:
