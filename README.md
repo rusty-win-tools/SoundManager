@@ -6,7 +6,7 @@ A native Windows playback mixer. Check the master and individual app sessions on
 
 ## Windows downloads
 
-Sign in to GitHub with access to this repository. Check **Settings > System > About > System type** if you're unsure which file to use.
+Choose the download that matches **Settings > System > About > System type**. No GitHub account is required.
 
 | Your PC | Installer | Portable |
 | --- | --- | --- |
@@ -17,7 +17,9 @@ Sign in to GitHub with access to this repository. Check **Settings > System > Ab
 - **Portable:** Extract the ZIP to a folder and run `SoundManager.exe`. No setup is required.
 
 The [latest release](https://github.com/rusty-win-tools/SoundManager/releases/latest) includes standalone executables and checksums.
-To check a download, compare its `Get-FileHash` result in PowerShell with the entry for that filename in `SHA256SUMS.txt`.
+To verify an MSI, ZIP or EXE, open PowerShell in your download folder and run
+`Get-FileHash .\SoundManager-windows-x64.msi -Algorithm SHA256`, replacing the filename with yours.
+Compare the hash with the entry for that filename in `SHA256SUMS.txt` from the same release.
 
 Use Windows 10 or 11. If the app is already running, use its taskbar button.
 
@@ -44,6 +46,16 @@ Use Windows 10 or 11. If the app is already running, use its taskbar button.
 Sound Manager runs offline. It uses documented Windows Core Audio playback interfaces only. It reads device names, session identifiers, process names and IDs, volume, mute and peak values. It doesn't open microphones, record audio, send telemetry or require an account. Remembered levels and undo are forgotten on exit. `%LOCALAPPDATA%\Rusty\SoundManager` holds only appearance preferences and a single-instance lock.
 
 Windows Audio and a connected playback device are required. The selected device stays pinned if the Windows default changes or the device disconnects. Choose another output or reconnect it. If an app is missing, start playback on that output, wait a few seconds for automatic refresh or press **F5**. An active stream can be silent. Some drivers expose no meter or report peaks before mute; exclusive-mode audio can bypass shared session controls. Drivers may round volume to supported steps.
+
+## Worksets and offline guide
+
+Open **Worksets** from the sidebar or press **Ctrl+Alt+J**. Search page names,
+saved worksets and the built-in guide. Press Enter to open the first matching page.
+Choose **Build**, add pages in the order you use them, rearrange the steps and
+save a named workset. Reopen it under **Saved** and choose a step to go there.
+Press **Ctrl+Alt+J** again to pick up at the next step. A step changes the view;
+it never automatically runs a command. Up to 24 worksets are stored locally in
+`worksets.txt` alongside appearance settings.
 
 ## Build from source
 
