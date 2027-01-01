@@ -46,7 +46,7 @@ fn lock_session(path: &Path) -> Result<File> {
         .truncate(false)
         .open(path)?;
     file.try_lock()
-        .context("Another Sound Manager preview is connected. Use its window or close it first.")?;
+        .context("Another Sound Manager window is connected. Use its window or close it first.")?;
     Ok(file)
 }
 
