@@ -48,9 +48,16 @@ Use Windows 10 or 11. If the app is already running, use its taskbar button.
 
 ## Privacy and limits
 
-Sound Manager runs offline. It uses documented Windows Core Audio playback interfaces only. It reads device names, session identifiers, process names and IDs, volume, mute and peak values. It doesn't open microphones, record audio, send telemetry or require an account. Remembered levels and undo are forgotten on exit. `%LOCALAPPDATA%\Rusty\SoundManager.WinUI` holds only appearance preferences and a single-instance lock.
+Audio controls run offline using documented Windows Core Audio playback interfaces. Sound Manager reads device names, session identifiers, process names and IDs, volume, mute and peak values. It doesn't open microphones, record audio, send telemetry or require an account. Remembered levels and undo are forgotten on exit. `%LOCALAPPDATA%\Rusty\SoundManager.WinUI` holds appearance preferences, optional update settings and results, and a single-instance lock.
 
 Windows Audio and a connected playback device are required. The selected device stays pinned if the Windows default changes or the device disconnects. Choose another output or reconnect it. If an app is missing, start playback on that output, wait a few seconds for automatic refresh or press **F5**. An active stream can be silent. Some drivers expose no meter or report peaks before mute; exclusive-mode audio can bypass shared session controls. Drivers may round volume to supported steps.
+
+## App updates
+
+**App updates > Check for updates** compares this copy with the latest stable release on GitHub.
+Turn on **Check automatically** for daily checks while the app is open and an in-app notice for each new version.
+Checks are optional and off by default. They request only this app's public release address, never upload
+your files or install anything. Check preferences and results are saved locally.
 
 ## Worksets and offline guide
 
